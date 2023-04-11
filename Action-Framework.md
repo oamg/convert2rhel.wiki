@@ -153,6 +153,9 @@ actions/
 3 directories, 22 files
 ```
 
+### See Also
+* [Slides on writing an new Action](https://www.slideshare.net/abadger1999/convert2rhel-development-porting-to-the-action-framework)
+
 ## Report
 
 The Action Framework counts with a report feature, which by the end of the
