@@ -6,6 +6,8 @@ The `Action Framework` allows Convert2RHEL to execute a pre conversion analysis
 that will let the user identify if the conversion will be successful up to the
 point of the return.
 
+* Presentation giving an [Overview of the Action Framework](https://www.slideshare.net/abadger1999/convert2rhel-development-the-actions-framework)
+
 ## Action Classes
 
 Action classes are a way to implement checks that needs to run during the
