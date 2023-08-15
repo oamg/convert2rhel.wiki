@@ -16,7 +16,7 @@ Test jobs will stay in Queued state until then.
 > `/packit test --labels tier1` \
 > `/packit test`
 
-* The presence of at least one label is enforced by the [enforce_verification_labels](https://github.com/oamg/convert2rhel/blob/main/.github/workflows/enforce_verification_labels.yml) GitHub action. \
+* The presence of **at least one label is enforced** by the [enforce_verification_labels](https://github.com/oamg/convert2rhel/blob/main/.github/workflows/enforce_verification_labels.yml) GitHub action. \
 Without at least one of the enforced labels, the PR cannot be merged. 
 >**__NOTE:__** \
 > Details about the labels, the comments they represent, and their association with the enforce labels action are provided in the table in the [Labels](https://github.com/oamg/convert2rhel/wiki/Pull-request-verification-workflow#labels) section below.
@@ -27,7 +27,7 @@ In some occasions, the `tier1` suite can be also recognized as essential to prev
 Guidelines on which type of PR should be subjected to test suite verification are covered in the Test Strategy (TBD) document.
 
 ## Labels
-Labels marked as Enforced do not require the application of all listed items; instead, an **OR** logic applies between them.
+The following table describes all labels recognized by the automation in place, their meaning, the respective comments added by the bot account to the pull request, and the status of a mandatoriness.
 
 | Label | Description | Comment added to the PR | Enforced |
 |---|---|---|---|
