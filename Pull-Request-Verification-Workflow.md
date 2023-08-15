@@ -29,12 +29,12 @@ Guidelines on which type of PR should be subjected to test suite verification ar
 ## Labels
 The following table describes all labels recognized by the automation in place, their meaning, the respective comments added by the bot account to the pull request, and the status of a mandatoriness.
 
-| Label             | Description                                           | Comment                                               | Enforced           |
-|-------------------|-------------------------------------------------------|-------------------------------------------------------|--------------------|
-| `tests-skip`      | This PR does not require integration tests to be run. | This PR does not require integration tests to be run. | :heavy_check_mark: |
-| `tests-run-tier0` | PR ready to run the essential test suit.              | `/packit test --labels tier0`                         | :heavy_check_mark: |
-| `tests-run-tier1` | Run (optional) tier1 test jobs.                       | `/packit test --labels tier1`                         | :x:                |
-| `tests-run-all`   | Run the full test suite.                              | `/packit test`                                        | :heavy_check_mark: |
+| Label | Description | Comment | Enforced |
+|---|---|---|---|
+| `tests-skip` | This PR does not require integration tests to be run. | This PR does not require integration tests to be run. | :heavy_check_mark: |
+| `tests-run-tier0` | PR ready to run the essential test suit. | `/packit test --labels tier0` | :heavy_check_mark: |
+| `tests-run-tier1` | Run (optional) tier1 test jobs. | `/packit test --labels tier1` | :x: |
+| `tests-run-all` | Run the full test suite. | `/packit test` | :heavy_check_mark: |
 
 >**__NOTE:__** \
 > Each comment applied by the automation tags [at]conversions-qe group to notify the representatives of the required action.
