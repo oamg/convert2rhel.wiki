@@ -6,3 +6,4 @@ the Convert2RHEL project.
 # Topics
 
 1. [Action Framework](https://github.com/oamg/convert2rhel/wiki/Action-Framework)
+2. [Pull Request Verification Workflow :robot: ](https://github.com/oamg/convert2rhel/wiki/Pull-Request-Verification-Workflow)
