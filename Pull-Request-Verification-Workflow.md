@@ -27,12 +27,14 @@ In some occasions, the `tier1` suite can be also recognized as essential to prev
 Guidelines on which type of PR should be subjected to test suite verification are covered in the Test Strategy (TBD) document.
 
 ## Labels
+Enforced Labels do not require the application of all listed items; instead, an **OR** logic applies between them.
 
-| Label | Description | Comment | Enforced |
+| Label | Description | Comment added to the PR | Enforced |
 |---|---|---|---|
 | `tests-skip` | This PR does not require running integration tests. | This PR does not require integration tests to be run. | :heavy_check_mark: |
 | `tests-run-tier0` | PR ready to run the essential test suit. | `/packit test --labels tier0` | :heavy_check_mark: |
 | `tests-run-tier1` | Run (optional) tier1 test jobs. | `/packit test --labels tier1` | :x: |
 | `tests-run-all` | Run the full test suite. | `/packit test` | :heavy_check_mark: |
+
 >**__NOTE:__** \
 > Each comment applied by the automation tags [at]conversions-qe group to notify the representatives of the required action.
