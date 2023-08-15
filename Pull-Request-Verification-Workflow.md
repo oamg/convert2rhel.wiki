@@ -28,7 +28,8 @@ Without at least one of the enforced labels, the PR **cannot be merged.**
 > Details about the labels, the comments they represent, and their association with the enforce labels action are provided in the table in the [Labels](https://github.com/oamg/convert2rhel/wiki/Pull-request-verification-workflow#labels) section below.
 
 * The `tier0` suite is acknowledged as essential, therefore needs to be run in order to sanity check and verify the pull request. \
-In some occasions, the `tier1` suite can be also recognized as essential to prevent regressions.
+In some occasions, the `tier1` suite can be also recognized as essential to prevent regressions. \
+Even if the `tier1` suite does not get triggered during the pull request's lifetime, it is still triggered automatically after the pull request gets merged to the main branch.
 
 * Generally, chore PRs do not need to undergo verification by the test suite, and this decision does not need to be acknowledged by the QE representative.\
 Guidelines on which type of PR should be subjected to test suite verification are covered in the Test Strategy (TBD) document.
