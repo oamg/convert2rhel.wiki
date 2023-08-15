@@ -27,7 +27,7 @@ In some occasions, the `tier1` suite can be also recognized as essential to prev
 Guidelines on which type of PR should be subjected to test suite verification are covered in the Test Strategy (TBD) document.
 
 ## Labels
-Enforced Labels do not require the application of all listed items; instead, an **OR** logic applies between them.
+Labels marked as Enforced do not require the application of all listed items; instead, an **OR** logic applies between them.
 
 | Label | Description | Comment added to the PR | Enforced |
 |---|---|---|---|
