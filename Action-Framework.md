@@ -155,6 +155,13 @@ actions/
 3 directories, 22 files
 ```
 
+### Returning messages for the report
+
+#### Action.set_result()
+(Toshio)
+#### Action.add_message()
+(Toshio)
+
 ### See Also
 * [Slides on writing an new Action](https://www.slideshare.net/abadger1999/convert2rhel-development-porting-to-the-action-framework)
 
