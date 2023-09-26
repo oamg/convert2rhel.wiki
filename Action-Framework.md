@@ -201,3 +201,11 @@ severity, so the list will always go like:
 - SKIP
 - WARNING
 - SUCCESS
+
+## Exceptions in Actions
+
+### Action framework catch-all
+(Toshio)
+
+### Actions and SystemExit/sys.exit
+(Toshio)
