@@ -207,6 +207,7 @@ severity, so the list will always go like:
 - OVERRIDABLE
 - SKIP
 - WARNING
+- INFO
 - SUCCESS
 
 ## Exceptions in Actions
@@ -215,4 +216,10 @@ severity, so the list will always go like:
 (Toshio)
 
 ### Actions and SystemExit/sys.exit
-(Toshio)
+When we first created the `Action` framework for the Pre-conversion Assessment, we needed to do it quickly.  One of the things we had to do was keep a lot of places where we call `logger.critical()`.  One of the things the current `logger.critical()` does is exit by calling `sys.exit()`. This causes the `Action` to exit with only a small message about what went wrong.
+
+Now that we're outputting the report to Insights, we need to make sure we return more information from each `Action` to the `Action framework`.  That way the report will display complete, user-oriented information.  We are still working under the pressure of a deadline, though, so the port away from `logger.critical()` uses a special `Exception`, `exceptions.CriticalError` which contains all the information that the assessment report needs.
+
+To port, find where `logger.critical()` is being called from the Action (usually, several calls deep into convrt2rhel's non-Action code.)  Then replace the `logger.critical()` call with `logger.critical_no_exit()` and explicitly raise `CriticalError`.  `CriticalError` takes several arguments which mirror the fields that an `Action` will return as a result.  Fill those in with values that will make sense to the readers of the report.
+
+Note that if the function is called from outside of Action code, it will now raise `CriticalError` in a location that isn't prepared to catch it.  In general, this is probably okay as that location probably didn't catch the `SystemExit()` which `logger.critical()` raised before the port.  There is a new exception handler in `main.main_locked()` which will handle `CriticalError`, log the exception using `logger.critical_no_exit()` and then perform the standard exit procedures (rollback if necessary, and etc).  The exception handler will use `CriticalError.diagnosis` as the message for `logger.critical_no_exit()`.  So consider that when populating the `diagnosis` field.
