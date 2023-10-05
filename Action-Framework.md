@@ -1,7 +1,5 @@
 # Action Framework
 
-> **_WARNING_**: This feature is currently in a Technical Preview.
-
 The `Action Framework` allows Convert2RHEL to execute a pre conversion analysis
 that will let the user identify if the conversion will be successful up to the
 point of the return.
@@ -158,9 +156,20 @@ actions/
 ### Returning messages for the report
 
 #### Action.set_result()
-(Toshio)
+When returning from an `Action`, there must be a result set.  By default, `Action`s have a default
+of `SUCCESS` set.  This result has no useful information other then the status of `SUCCESS`.
+
+If there are any errors, you need to call `Action.set_result()` to return an error as the result
+instead of `SUCCESS`.  As of this writing, `ERROR`, `OVERRIDABLE`, `SKIP`, and `SUCESS` are the
+valid `level`s for a result.
+
+In almost all cases, you should `return` after calling `Action.set_result()`.
+
 #### Action.add_message()
-(Toshio)
+Sometimes an `Action` discovers something about a system that doesn't prevent the conversion from
+proceeding but it would be useful for the user to be informed of.
+
+At the present time, `WARNING` and `INFO` are the levels that are valid for a message.
 
 ### See Also
 * [Slides on writing an new Action](https://www.slideshare.net/abadger1999/convert2rhel-development-porting-to-the-action-framework)
@@ -200,26 +209,38 @@ Example of report in case of all actions succeeding and no report is needed to b
 No problems detected during the analysis!
 ```
 
-The messages that are report in the summary will always be sorted in order of
+The messages that are reported in the summary will always be sorted in order of
 severity, so the list will always go like:
 
-- ERROR
-- OVERRIDABLE
-- SKIP
-- WARNING
-- INFO
-- SUCCESS
+- `ERROR`: A problem that must be fixed before the system can be converted.
+- `OVERRIDABLE`: A problem that the user can fix or tell convret2rhel to ignore when they run it
+  the next time (usually via an environment variable).
+- `SKIP`: An `Action` which was skipped due to an `Action` which it depended on failing.
+- `WARNING`: A message which says that something the user should look into and possibly fix exists
+  but the conversion can proceed despite its presence.
+- `INFO`: A message which could be helpful to the user but doesn't indicate a problem.
+- `SUCCESS`: The Action completed successfully.
 
 ## Exceptions in Actions
 
 ### Action framework catch-all
-(Toshio)
+
+When the Action framework executes each Action plugin, it runs them inside a catch-all try-except
+block.  This block catches any type of exception that an Action plugin can raise (`except
+(Exception, SystemExit)`) so that the Action plugins cannot cause the convret2rhel process to exit
+in the middle of running the Actions.  Any unhandled exceptions caught here are saved into the
+report as `UNEXPECTED_ERRORS`.  They should be treated as bugs and either fixed in the relevant
+`Action` or caught in that `Action` and set as that `Action`'s result with a user-friendly id,
+title, description, and diagnosis.
 
 ### Actions and SystemExit/sys.exit
 When we first created the `Action` framework for the Pre-conversion Assessment, we needed to do it quickly.  In the interest of development speed we left a lot of places where we call `logger.critical()` in the code called by the Action plugins.  The problem with that is that the current `logger.critical()` calls `sys.exit()` to exit convert2rhel.
 
 We've worked around this in various ways (See also the catch-all section above) but another problem is that `logger.critical()` + `sys.exit()` only gives us one short line of text to describe what went wrong. Now that we're outputting the report to Insights, we need to make sure we return more information from each `Action` to the `Action framework`.  That way the report will display complete, user-oriented information (including at least `title`, `id`, and `diagnosis`).  We are still working under the pressure of a deadline, though, so the port away from `logger.critical()` uses a special `Exception`, `exceptions.CriticalError` which contains all the information that the assessment report needs.  (We should eventually move to a model where we raise a custom exception in the library code which the `Action` code can use to decide what to print.  That way the caller will be making the decisions as to what should happen rather than the 
 
-To port, find where `logger.critical()` is being called from the `Action` (usually, several calls deep into convrt2rhel's non-Action code.)  Then replace the `logger.critical()` call with `logger.critical_no_exit()` and explicitly raise `CriticalError`.  `CriticalError` takes several arguments which mirror the fields that an `Action` will return as a result.  Fill those in with values that will make sense to the readers of the report.
+To port:
+1. Find where `logger.critical()` is being called from the `Action` (usually, several calls deep into convrt2rhel's non-Action code.)
+2. Replace the `logger.critical()` call with `logger.critical_no_exit()`
+3. Explicitly raise `CriticalError`.  `CriticalError` takes several arguments which mirror the fields that an `Action` will return as a result.  Fill those in with values that will make sense to the readers of the report.
 
-Note that if the function is called from outside of Action code, it will now raise `CriticalError` in a location that isn't prepared to catch it.  In general, this is probably okay as that location probably didn't catch the `SystemExit()` which `logger.critical()` raised before the port.  There is a new exception handler in `main.main_locked()` which will handle `CriticalError`, log the exception using `logger.critical_no_exit()` and then perform the standard exit procedures (rollback if necessary, and etc).  The exception handler will use `CriticalError.diagnosis` as the message for `logger.critical_no_exit()`.  So consider that when populating the `diagnosis` field.
+Note that if the function is called from outside of Action code, it will now raise `CriticalError` in a location that isn't prepared to catch it.  In general, this is probably okay as that location probably didn't catch the `SystemExit()` which `logger.critical()` raised before the port.  There is a new exception handler in `main.main_locked()` which handles `CriticalError`, logs the exception using `logger.critical_no_exit()` and then performs the standard exit procedures (rollback if necessary, etc).  The exception handler uses `CriticalError.diagnosis` as the message for `logger.critical_no_exit()`.  So put enough information into `diagnosis` to make it useful.
