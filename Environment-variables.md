@@ -21,7 +21,7 @@ Override outdated packages being found on the system.
 
 ### CONVERT2RHEL_UNSUPPORTED_SKIP_KERNEL_CURRENCY_CHECK
 
-Skip the check that makes sure that the latest available kernel is installed and the system is bootet to it.
+Skip the check that makes sure that the latest available kernel is installed and the system is booted to it.
 
 ### CONVERT2RHEL_UNSUPPORTED_INCOMPLETE_ROLLBACK
 
