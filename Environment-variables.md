@@ -1,4 +1,6 @@
 ### CONVERT2RHEL_DISABLE_TELEMETRY
+> [!IMPORTANT]
+> No longer in the codebase, instead there is information about what data collection will be saved in a file
 
 The convert2rhel utility uploads the following data about the system conversion
  to Red Hat servers for the purpose of the utility usage analysis:
