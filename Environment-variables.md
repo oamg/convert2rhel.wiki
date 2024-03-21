@@ -19,11 +19,15 @@ Override a failure in checking if the installed packages are up to date.
 
 Override outdated packages being found on the system.
 
-### CONVERT2RHEL_UNSUPPORTED_SKIP_KERNEL_CURRENCY_CHECK
+### CONVERT2RHEL_SKIP_KERNEL_CURRENCY_CHECK
+
+> [!NOTE] 
+> Renamed from `CONVERT2RHEL_UNSUPPORTED_SKIP_KERNEL_CURRENCY_CHECK`
 
 Skip the check that makes sure that the latest available kernel is installed and the system is booted to it.
 
 ### CONVERT2RHEL_UNSUPPORTED_INCOMPLETE_ROLLBACK
+
 
 When performing the pre-conversion analysis, convert2rhel needs to remove certain packages. Before removing them though it downloads them from the repositories enabled on the system for their subsequent reinstallation at the end of the analysis or when the conversion unexpectedly stops. When unable to download the package backups the conversion execution stops because a complete rollback without the package backups. If you accept the risk, set `CONVERT2RHEL_UNSUPPORTED_INCOMPLETE_ROLLBACK=1`. This variable is ignored when running the analysis (`convert2rhel analyze`).
 
