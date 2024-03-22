@@ -48,7 +48,7 @@ Skip the check that makes sure that the convert2rhel version is of the latest ve
 Decide whether to install, enable and start host-metering on the system based on the environment variable value.
 
 Current values can be set and what they do:
-- "auto": host-metering will be configured based on the above conditions
+- "auto": host-metering will be configured based on the conditions in the codebase
 - "force": forces configuration of host-metering (e.g., even if not running on a hyperscaler)
 - env var not present: host-metering will not be configured
 - any other value: Will be ignored and host metering will not be configured.
