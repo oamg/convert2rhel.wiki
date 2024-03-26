@@ -15,11 +15,14 @@ To disable the data collection, use the `CONVERT2RHEL_DISABLE_TELEMETRY=1` envir
 
 ### CONVERT2RHEL_PACKAGE_UP_TO_DATE_CHECK_SKIP
 
+> [!IMPORTANT]
+> No longer in the codebase - removed under https://github.com/oamg/convert2rhel/pull/1026
+
 Override a failure in checking if the installed packages are up to date.
 
 ### CONVERT2RHEL_OUTDATED_PACKAGE_CHECK_SKIP
 
-Override outdated packages being found on the system.
+Override an inhibitor triggered by outdated packages being found on the system.
 
 ### CONVERT2RHEL_SKIP_KERNEL_CURRENCY_CHECK
 
