@@ -9,4 +9,5 @@ the Convert2RHEL project.
 2. [Backup Controller](https://github.com/oamg/convert2rhel/wiki/BackupController)
 3. [Environment Variables](https://github.com/oamg/convert2rhel/wiki/Environment-variables)
 4. [Pull Request Verification Workflow :robot: ](https://github.com/oamg/convert2rhel/wiki/Pull-Request-Verification-Workflow)
-5. [Where do changes to the output format belong?](https://github.com/oamg/convert2rhel/wiki/Relationship-of-convert2rhel-json-output-and-the-data-that-Insights-ingests)
+5. [Refactoring guidance](https://github.com/oamg/convert2rhel/wiki/Refactoring-guidance)
+6. [Where do changes to the output format belong?](https://github.com/oamg/convert2rhel/wiki/Relationship-of-convert2rhel-json-output-and-the-data-that-Insights-ingests)
