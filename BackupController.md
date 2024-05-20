@@ -3,7 +3,7 @@
 ## Basic Concept
 
 The BackupController is a stack.  As new changes are made, you need to
-instantiate a `RestorableChange` and then push it onto the stack.
+instantiate a `RestorableChange` and then push it onto the stack stored.
 
 ## Usage
 
@@ -158,3 +158,6 @@ print(len(backup_control._restorables)) # 10
 backup_control.pop_all() # Pop all elements and trigger the `restore` method for each instance
 print(len(backup_control._restorables)) # 0
 ```
+If any of the restorable fail to restore, the exception is handled in the `pop_all()` method by
+logging the problem and appending the restorable to `BackupController._rollback_failures` list.
+Then the restore process continues with the next restorable.
