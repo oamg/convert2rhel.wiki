@@ -160,7 +160,7 @@ When returning from an `Action`, there must be a result set.  By default, `Actio
 of `SUCCESS` set.  This result has no useful information other then the status of `SUCCESS`.
 
 If there are any errors, you need to call `Action.set_result()` to return an error as the result
-instead of `SUCCESS`.  As of this writing, `ERROR`, `OVERRIDABLE`, `SKIP`, and `SUCESS` are the
+instead of `SUCCESS`.  As of this writing, `ERROR`, `OVERRIDABLE`, `SKIP`, and `SUCCESS` are the
 valid `level`s for a result.
 
 In almost all cases, you should `return` after calling `Action.set_result()`.
