@@ -57,3 +57,7 @@ Current values can be set and what they do:
 - "force": forces configuration of host-metering (e.g., even if not running on a hyperscaler)
 - env var not present: host-metering will not be configured
 - any other value: Will be ignored and host metering will not be configured.
+
+### NO_COLOR
+
+Disables ANSI coloring of the output in the terminal. The colors used are green (`\033[92m` or `\u001b[92m`) for separating sections of the conversion process, blue for informational messages, yellow for warnings, and red for errors.
