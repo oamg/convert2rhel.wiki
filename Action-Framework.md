@@ -12,6 +12,46 @@ Action classes are a way to implement checks that needs to run during the
 conversion to identify any problems with the system before we reach to a
 critical part of the conversion called _Point of no Return_.
 
+### Action and Message IDs
+
+#### Format and naming
+
+- IDs SHOULD BE in CONSTANT_CASE format, AKA [screaming snake case](https://en.wikipedia.org/wiki/Snake_case).
+
+#### Action IDs
+Each action has unique IDs to describe the class
+
+- Action ID MUST BE written with current tense.
+- Action ID SHOULD begin with the action being taken
+
+##### Examples
+```python
+# ID examples for an action class
+id = "LIST_THIRD_PARTY_PACKAGES"    # GOOD
+id = "LISTED_THIRD_PARTY_PACKAGES"  # BAD
+
+id = "BACKUP_REDHAT_RELEASE"        # GOOD
+id = "REDHAT_RELEASE_BACKUP"        # DISCOURAGED
+```
+
+#### Message IDs
+Action CAN set a message for the class. Every message needs an ID
+
+- Message ID MUST BE written with past tense.
+- Message ID MUST BE unique between different Action
+- Message ID SHOULD begin with the action that was taken
+- Message ID CAN BE unique within the Action
+
+##### Examples
+```python
+# ID examples for an action class
+id = "SKIPPED_MODIFIED_RPM_FILES_DIFF"   # GOOD
+id = "SKIP_MODIFIED_RPM_FILES_DIFF"      # BAD
+
+id = "FOUND_MODIFIED_RPM_FILES"          # GOOD
+id = "MODIFIED_RPM_FILES_FOUND"          # DISCOURAGED
+```
+
 ### Examples
 
 Normal action class for a regular check that does not depend on anything else
