@@ -44,7 +44,7 @@ Action CAN set a message for the class. Every message needs an ID
 
 ##### Examples
 ```python
-# ID examples for an action class
+# ID examples used within self.add_message()
 id = "SKIPPED_MODIFIED_RPM_FILES_DIFF"   # GOOD
 id = "SKIP_MODIFIED_RPM_FILES_DIFF"      # BAD
 
