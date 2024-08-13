@@ -1,8 +1,8 @@
 ### CONVERT2RHEL_DISABLE_TELEMETRY
 > [!IMPORTANT]
-> No longer in the codebase, instead there is information about what data collection will be saved in a file
+> No longer in the codebase. Instead we print the below information about what data is being collected.
 >
-> removed under https://github.com/oamg/convert2rhel/pull/1102
+> Removed under https://github.com/oamg/convert2rhel/pull/1102.
 
 The convert2rhel utility uploads the following data about the system conversion
  to Red Hat servers for the purpose of the utility usage analysis:
@@ -18,7 +18,7 @@ To disable the data collection, use the `CONVERT2RHEL_DISABLE_TELEMETRY=1` envir
 ### CONVERT2RHEL_PACKAGE_UP_TO_DATE_CHECK_SKIP
 
 > [!IMPORTANT]
-> No longer in the codebase - removed under https://github.com/oamg/convert2rhel/pull/1026
+> No longer in the codebase - removed under https://github.com/oamg/convert2rhel/pull/1026.
 
 Override a failure in checking if the installed packages are up to date.
 
