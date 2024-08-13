@@ -61,3 +61,7 @@ Current values can be set and what they do:
 ### NO_COLOR
 
 Disables ANSI coloring of the output in the terminal. The colors used are green (`\033[92m` or `\u001b[92m`) for separating sections of the conversion process, blue for informational messages, yellow for warnings, and red for errors.
+
+### CONVERT2RHEL_TAINTED_KERNEL_MODULE_CHECK_SKIP
+
+Allows the conversion even with a loaded kernel module that is [tainted](https://docs.kernel.org/admin-guide/tainted-kernels.html).
