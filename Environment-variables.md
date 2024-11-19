@@ -66,4 +66,4 @@ Disables ANSI coloring of the output in the terminal. The colors used are green 
 
 ### CONVERT2RHEL_TAINTED_KERNEL_MODULE_CHECK_SKIP
 
-Allows the conversion even when there's a tainted kernel module loaded [tainted](https://docs.kernel.org/admin-guide/tainted-kernels.html).
+Allows the conversion even when there's a [tainted kernel module](https://docs.kernel.org/admin-guide/tainted-kernels.html) loaded.
