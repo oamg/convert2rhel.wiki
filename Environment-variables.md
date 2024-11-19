@@ -1,8 +1,8 @@
 ### CONVERT2RHEL_DISABLE_TELEMETRY
 > [!IMPORTANT]
-> No longer in the codebase. Instead we print the below information about what data is being collected.
->
-> Removed under https://github.com/oamg/convert2rhel/pull/1102.
+> No longer in the codebase - removed under https://github.com/oamg/convert2rhel/pull/1102.
+> 
+> Instead we print the below information about what data is being collected.
 
 The convert2rhel utility uploads the following data about the system conversion
  to Red Hat servers for the purpose of the utility usage analysis:
@@ -45,6 +45,8 @@ When performing the pre-conversion analysis, convert2rhel needs to remove certai
 Convert2rhel checks if all the loaded kernel modules are available in RHEL repositories. If not, the conversion is blocked because we can't tell if the system would run correctly without the unavailable kernel module after the conversion. If you accept the risk, set `CONVERT2RHEL_ALLOW_UNAVAILABLE_KMODS=1` to proceed with the conversion.
 
 ### CONVERT2RHEL_ALLOW_OLDER_VERSION
+> [!NOTE] 
+> Renamed from `CONVERT2RHEL_UNSUPPORTED_VERSION`
 
 Skip the check that makes sure that the convert2rhel version is of the latest version available.
 
