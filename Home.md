@@ -12,3 +12,4 @@ the Convert2RHEL project.
 5. [Refactoring guidance](https://github.com/oamg/convert2rhel/wiki/Refactoring-guidance)
 6. [Where do changes to the output format belong?](https://github.com/oamg/convert2rhel/wiki/Relationship-of-convert2rhel-json-output-and-the-data-that-Insights-ingests)
 7. [Multitasking and multiprocessing in convert2rhel](https://github.com/oamg/convert2rhel/wiki/Multitasking-and-multiprocessing-in-convert2rhel)
+8. [Exit codes](https://github.com/oamg/convert2rhel/wiki/Exit-codes)
